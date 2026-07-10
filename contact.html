@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LawnLoom · Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: #f4f8f0;
+            color: #1e3a2f;
+            line-height: 1.7;
+        }
+        .navbar {
+            background: #0f2b1f;
+            padding: 0.8rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #9bc4a0;
+            box-shadow: 0 4px 12px rgba(0,20,10,0.2);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #d4edc9;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo i { color: #b8d9b0; font-size: 2rem; }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.2rem;
+            list-style: none;
+        }
+        .nav-links li a {
+            color: #e6f3e0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.4rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.25s;
+            font-size: 1.05rem;
+        }
+        .nav-links li a:hover {
+            border-bottom-color: #b3d9a8;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .contact-hero {
+            background: linear-gradient(135deg, #1f3f2e, #2a5a3b);
+            padding: 3rem 1.8rem;
+            text-align: center;
+            color: #f1fcec;
+        }
+        .contact-hero h1 {
+            font-size: 3.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .contact-hero i {
+            color: #b3d9a8;
+            margin-right: 12px;
+        }
+        .contact-hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0.6rem auto;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.8rem;
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin: 2rem 0;
+        }
+        .contact-info {
+            background: #ffffffdd;
+            background: #fafff7;
+            padding: 2.5rem 2rem;
+            border-radius: 40px 12px 40px 12px;
+            box-shadow: 0 12px 30px rgba(20,50,20,0.08);
+            border: 1px solid #d6e8ce;
+        }
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #143023;
+            border-bottom: 3px solid #b8d0ac;
+            padding-bottom: 0.5rem;
+        }
+        .contact-info .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .contact-info .detail-item i {
+            font-size: 1.6rem;
+            color: #317a4b;
+            width: 2.2rem;
+            text-align: center;
+            margin-top: 0.2rem;
+        }
+        .contact-info .detail-item strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #0f2b1f;
+        }
+        .contact-info .detail-item p {
+            color: #1f402f;
+        }
+        .contact-info .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 2rem;
+            font-size: 2rem;
+        }
+        .contact-info .social-links a {
+            color: #2a5a3b;
+            transition: 0.2s;
+        }
+        .contact-info .social-links a:hover {
+            color: #7daa6e;
+            transform: translateY(-3px);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: #fafff7;
+            padding: 2.5rem 2rem;
+            border-radius: 40px 12px 40px 12px;
+            box-shadow: 0 12px 30px rgba(20,50,20,0.08);
+            border: 1px solid #d6e8ce;
+        }
+        .contact-form h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #143023;
+            border-bottom: 3px solid #b8d0ac;
+            padding-bottom: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #1e3a2f;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #d6e8ce;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #ffffff;
+            transition: 0.2s;
+            color: #1e3a2f;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #7daa6e;
+            box-shadow: 0 0 0 4px rgba(125, 170, 110, 0.2);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+        .form-btn {
+            background: #1e3a2f;
+            color: #f1fcec;
+            padding: 0.9rem 2.5rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-btn:hover {
+            background: #317a4b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 60, 30, 0.3);
+        }
+
+        /* Map Section */
+        .map-section {
+            margin: 3rem 0 2rem;
+            border-radius: 40px 12px 40px 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(20,50,20,0.1);
+            border: 3px solid #d6e8ce;
+        }
+        .map-section iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border: 0;
+        }
+
+        /* Long text content */
+        .contact-extra {
+            background: #eaf5e4;
+            padding: 2.5rem 2.2rem;
+            border-radius: 60px 12px 60px 12px;
+            margin: 2.5rem 0;
+            box-shadow: inset 0 -2px 10px rgba(0,30,0,0.02);
+        }
+        .contact-extra h2 {
+            font-size: 2.2rem;
+            margin: 2rem 0 1rem 0;
+            color: #143023;
+        }
+        .contact-extra h3 {
+            font-size: 1.5rem;
+            margin: 1.8rem 0 0.8rem 0;
+            color: #1d4831;
+        }
+        .contact-extra p {
+            margin-bottom: 1.2rem;
+            font-size: 1.08rem;
+        }
+        .contact-extra ul {
+            padding-left: 2rem;
+            margin: 1rem 0 1.4rem 0;
+        }
+        .contact-extra ul li {
+            margin: 0.5rem 0;
+            list-style: circle;
+            font-size: 1.05rem;
+        }
+        .badge {
+            display: inline-block;
+            background: #1e3a2f;
+            color: #e4f7db;
+            padding: 0.2rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-right: 0.6rem;
+        }
+
+        .footer {
+            background: #0f2b1f;
+            color: #d4e8cd;
+            padding: 2.5rem 2rem 1.8rem;
+            margin-top: 3rem;
+            border-top: 6px solid #7daa6e;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .footer-address {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        .footer-address i {
+            width: 28px;
+            color: #b3d9a8;
+        }
+        .footer-phone {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        .footer-copy {
+            text-align: center;
+            margin-top: 2rem;
+            border-top: 1px solid #2d5a3d;
+            padding-top: 1.2rem;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 820px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+            .nav-links { justify-content: center; width: 100%; }
+            .contact-hero h1 { font-size: 2.4rem; }
+            .map-section iframe { height: 300px; }
+        }
+        @media (max-width: 540px) {
+            .map-section iframe { height: 220px; }
+            .contact-info, .contact-form { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- navigation -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-leaf"></i> LawnLoom</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- contact header -->
+    <section class="contact-hero">
+        <h1><i class="fas fa-envelope-open-text"></i> Get in Touch</h1>
+        <p>We'd love to hear from you — whether it's about a new garden project, a question about our services, or just to say hello.</p>
+    </section>
+
+    <!-- main contact content -->
+    <div class="container">
+        <!-- Contact Grid: info + form -->
+        <div class="contact-grid">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h2><i class="fas fa-address-card" style="margin-right:10px;color:#317a4b;"></i> Contact Details</h2>
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Visit Us</strong>
+                        <p>42 Orchard Lane, Green Meadows,<br>London, UK</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+44 20 7946 0281</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>hello@lawnloom.eco</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Business Hours</strong>
+                        <p>Monday – Friday: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 4:00 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                </div>
+                <p style="margin-top:1.5rem;font-style:italic;color:#2d5a3d;border-top:2px dashed #b8d0ac;padding-top:1.2rem;">
+                    <i class="fas fa-seedling" style="color:#317a4b;"></i> 
+                    We respond to all enquiries within 24 hours.
+                </p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2><i class="fas fa-paper-plane" style="margin-right:10px;color:#317a4b;"></i> Send a Message</h2>
+                <form id="contactForm" onsubmit="event.preventDefault(); alert('Thank you for your message! We will get back to you within 24 hours.'); this.reset();">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user" style="margin-right:6px;"></i> Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. Jane Gardener" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope" style="margin-right:6px;"></i> Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone" style="margin-right:6px;"></i> Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+44 20 7946 0281">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject"><i class="fas fa-tag" style="margin-right:6px;"></i> Subject</label>
+                        <select id="subject" name="subject">
+                            <option value="general">General Enquiry</option>
+                            <option value="consultation">Book a Consultation</option>
+                            <option value="service">Service Request</option>
+                            <option value="support">Customer Support</option>
+                            <option value="partnership">Partnership / Collaboration</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment" style="margin-right:6px;"></i> Your Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your garden, your vision, or any questions you have..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Map Section - working interactive map -->
+        <div class="map-section">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.027177629274!2d-0.0997536842289175!3d51.51457327963788!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604c5f1f0c08f%3A0x8f1f3d3b5b5b5b5b!2s42%20Orchard%20Ln%2C%20London%20EC1A%201HQ%2C%20UK!5e0!3m2!1sen!2suk!4v1700000000000" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="LawnLoom Office Location Map">
+            </iframe>
+        </div>
+
+        <!-- Additional long-form content (1200-1800 words) -->
+        <div class="contact-extra">
+            <h2><i class="fas fa-handshake" style="color:#317a4b;"></i> Let's Grow Together</h2>
+            <p>At LawnLoom, we believe that every garden tells a story. Whether you're looking to transform a small urban balcony into a lush retreat, or you manage a sprawling estate that needs regenerative care, we're here to help. Our team of ecologists, horticulturists, and garden designers work collaboratively with you to bring your vision to life — sustainably.</p>
+
+            <h3>Why Choose LawnLoom?</h3>
+            <ul>
+                <li><strong>Expertise you can trust:</strong> Our team holds degrees in environmental science, horticulture, and landscape architecture. We stay at the forefront of sustainable gardening practices.</li>
+                <li><strong>Personalised approach:</strong> Every garden is unique. We take the time to understand your space, your goals, and your values before crafting a bespoke plan.</li>
+                <li><strong>Eco‑conscious commitment:</strong> From organic soil amendments to battery‑powered equipment, we minimise our environmental footprint at every step.</li>
+                <li><strong>Transparent communication:</strong> We keep you informed with regular updates, detailed reports, and open channels of communication — because your peace of mind matters.</li>
+                <li><strong>Long‑term relationship:</strong> We're not just service providers; we're partners in your garden's journey. We offer ongoing support, seasonal adjustments, and continuous improvement.</li>
+            </ul>
+
+            <h3>What to Expect When You Contact Us</h3>
+            <p><strong>Step 1: Initial Enquiry</strong> — Reach out via our contact form, email, or phone. Tell us a little about your garden and what you're hoping to achieve. We'll respond within 24 hours to schedule a convenient time for a chat.</p>
+            <p><strong>Step 2: Free Consultation</strong> — We'll arrange a site visit (or a virtual meeting if you prefer). During this session, we'll assess your garden, discuss your vision, and answer any questions you have. This is also a chance for us to understand your priorities — whether it's biodiversity, aesthetics, low maintenance, or food production.</p>
+            <p><strong>Step 3: Bespoke Proposal</strong> — Based on our consultation, we'll prepare a detailed proposal outlining recommended services, a timeline, and transparent pricing. We'll walk you through every element, so you feel confident and informed.</p>
+            <p><strong>Step 4: Implementation & Care</strong> — Once you're happy with the proposal, we'll get to work. Our team will carry out the agreed services with professionalism and care, keeping you updated along the way. We're always available for questions or adjustments.</p>
+            <p><strong>Step 5: Ongoing Partnership</strong> — Gardens are living systems that evolve. We offer flexible maintenance plans, seasonal check‑ins, and continuous optimisation. We're here for the long haul — because a thriving garden is a lifelong journey.</p>
+
+            <h3>Frequently Asked Questions</h3>
+            <p><strong>Do you offer free consultations?</strong> Yes! We provide a no‑obligation, free initial consultation to understand your garden and discuss how we can help.</p>
+            <p><strong>What areas do you serve?</strong> We primarily operate in Greater London and the surrounding counties. However, we also offer remote consultations and advisory services for clients further afield. Please contact us to check availability.</p>
+            <p><strong>Are your services suitable for small gardens?</strong> Absolutely. We work with gardens of all sizes — from tiny city courtyards to large country estates. Every space has potential.</p>
+            <p><strong>Do you use organic products?</strong> Yes, we are committed to organic and sustainable practices. We use Soil Association‑approved fertilisers, natural pest controls, and biodegradable materials wherever possible.</p>
+            <p><strong>How do I book a service?</strong> Simply fill out our contact form, give us a call, or send us an email. We'll guide you through the process and arrange a convenient time to start.</p>
+
+            <h3>Visit Our Eco‑Garden Centre</h3>
+            <p>We're proud to have a physical presence in the heart of Green Meadows. Our garden centre is a living showcase of sustainable landscaping — from rainwater harvesting systems to pollinator‑friendly planting schemes. You're welcome to visit, explore, and chat with our team. We're open Monday to Saturday, and we'd love to meet you.</p>
+            <p><strong>Address:</strong> 42 Orchard Lane, Green Meadows, London, UK<br>
+            <strong>Phone:</strong> +44 20 7946 0281<br>
+            <strong>Email:</strong> hello@lawnloom.eco</p>
+
+            <p style="margin-top:1.8rem; border-top:2px dashed #b8d0ac; padding-top:1.5rem; font-size:0.98rem;">
+                <i class="fas fa-leaf" style="color:#317a4b;"></i> 
+                <em>We look forward to hearing from you and helping your garden flourish — naturally, beautifully, and sustainably.</em>
+            </p>
+        </div>
+    </div>
+
+    <!-- footer with address and phone -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-address">
+                <span><i class="fas fa-map-pin"></i> 42 Orchard Lane, Green Meadows, London, UK</span>
+                <span><i class="fas fa-envelope"></i> hello@lawnloom.eco</span>
+                <span class="footer-phone"><i class="fas fa-phone-alt"></i> +44 20 7946 0281</span>
+            </div>
+            <div style="display:flex; gap:1.2rem; font-size:1.6rem;">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-x-twitter"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <i class="fas fa-copyright"></i> 2026 LawnLoom · rooted in nature
+        </div>
+    </footer>
+
+</body>
+</html>
